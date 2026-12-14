@@ -1,0 +1,64 @@
+{
+  "realm": "practica",
+  "enabled": true,
+  "displayName": "Práctica de autenticación",
+  "roles": {
+    "realm": [
+      { "name": "usuario", "description": "Acceso al panel privado" },
+      { "name": "admin", "description": "Acceso al panel administrativo" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "practica-web",
+      "name": "Aplicación de práctica",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "demo-client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5000/callback"],
+      "webOrigins": ["http://localhost:5000"],
+      "attributes": { "post.logout.redirect.uris": "http://localhost:5000/*" },
+      "protocolMappers": [
+        {
+          "name": "roles de realm",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "estudiante",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Ana",
+      "lastName": "Estudiante",
+      "email": "estudiante@example.com",
+      "credentials": [{ "type": "password", "value": "Estudiante123!", "temporary": false }],
+      "realmRoles": ["usuario"]
+    },
+    {
+      "username": "administrador",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Alex",
+      "lastName": "Administrador",
+      "email": "admin@example.com",
+      "credentials": [{ "type": "password", "value": "Admin123!", "temporary": false }],
+      "realmRoles": ["usuario", "admin"]
+    }
+  ]
+}

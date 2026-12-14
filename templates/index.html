@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acceso seguro</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><main class="card"><span class="eyebrow">PRÁCTICA DE AUTENTICACIÓN</span><h1>Acceso seguro</h1><p>Demostración de inicio de sesión y control de acceso por roles con Keycloak.</p>
+{% if user %}<div class="identity"><span class="dot"></span> Sesión activa: <strong>{{ user.name }}</strong></div><div class="actions"><a class="button" href="{{ url_for('panel') }}">Abrir mi panel</a>{% if 'admin' in user.roles %}<a class="button secondary" href="{{ url_for('admin') }}">Administración</a>{% endif %}<a class="text-link" href="{{ url_for('logout') }}">Cerrar sesión</a></div>
+{% else %}<a class="button" href="{{ url_for('login') }}">Iniciar sesión</a><p class="hint">Usa una cuenta de demostración descrita en el README.</p>{% endif %}
+</main><footer>Autenticación centralizada · Keycloak + Flask</footer></body></html>
