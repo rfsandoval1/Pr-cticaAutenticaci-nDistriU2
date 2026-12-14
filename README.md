@@ -1,6 +1,6 @@
 # Práctica de autenticación
 
-Aplicación web pequeña en español que demuestra inicio y cierre de sesión, una sección privada para usuarios autenticados y una página protegida por el rol `admin`. Keycloak administra las cuentas y roles mediante OpenID Connect; Flask mantiene la sesión y aplica las restricciones en el servidor.
+Aplicación web pequeña  inicio y cierre de sesión, una sección privada para usuarios autenticados y una página protegida por el rol `admin`. Keycloak administra las cuentas y roles mediante OpenID Connect; Flask mantiene la sesión y aplica las restricciones en el servidor.
 
 ## Herramientas investigadas
 
@@ -26,14 +26,7 @@ Para esta práctica elegí **Keycloak** porque el mismo `docker compose up` leva
 
 ## Configurar y ejecutar
 
-1. Clona el repositorio y entra en su carpeta:
-
-   ```bash
-   git clone https://github.com/USUARIO/practica-autenticacion.git
-   cd practica-autenticacion
-   ```
-
-2. Construye la aplicación e inicia los dos servicios:
+1. Construye la aplicación e inicia los dos servicios:
 
    ```bash
    docker compose up --build
@@ -41,9 +34,9 @@ Para esta práctica elegí **Keycloak** porque el mismo `docker compose up` leva
 
    Keycloak importa automáticamente `keycloak/practica-realm.json` en el primer arranque. La aplicación espera a que Keycloak esté listo.
 
-3. Abre [http://localhost:5000](http://localhost:5000) y selecciona **Iniciar sesión**. Al terminar, vuelve automáticamente a la aplicación.
+2. Abre [http://localhost:5000](http://localhost:5000) y selecciona **Iniciar sesión**. Al terminar, vuelve automáticamente a la aplicación.
 
-4. Para detener los servicios, presiona `Ctrl+C` y ejecuta:
+3. Para detener los servicios, presiona `Ctrl+C` y ejecuta:
 
    ```bash
    docker compose down
