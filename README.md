@@ -2,13 +2,6 @@
 
 Aplicación web pequeña  inicio y cierre de sesión, una sección privada para usuarios autenticados y una página protegida por el rol `admin`. Keycloak administra las cuentas y roles mediante OpenID Connect; Flask mantiene la sesión y aplica las restricciones en el servidor.
 
-## Herramientas investigadas
-
-| Herramienta | Ventajas | Consideraciones |
-| --- | --- | --- |
-| Firebase Authentication | SDK sencillo, rápida integración de correo/contraseña y proveedores comunes. | Los roles personalizados suelen requerir lógica adicional con Firebase Admin y reglas de seguridad. |
-| Amazon Cognito | Se integra con AWS y ofrece grupos y tokens para autorización. | La configuración inicial de User Pools, clientes y callbacks tiene varios pasos. |
-| Keycloak (**seleccionada**) | Código abierto, incluye inicio/cierre OIDC, usuarios y roles; se ejecuta junto con la app en Docker. | El primer arranque tarda un poco mientras inicializa el servidor. |
 
 Para esta práctica elegí **Keycloak** porque el mismo `docker compose up` levanta el proveedor de identidad y la aplicación con un realm de demostración ya configurado. No hace falta crear una cuenta externa ni copiar claves para probar el flujo.
 
